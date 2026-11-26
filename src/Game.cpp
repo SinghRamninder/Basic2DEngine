@@ -49,6 +49,13 @@ void Game::ProcessInput() {
 				}
 			}
 		}
+		else {
+			if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat) {
+				if (event.key.key == SDLK_R) {
+					Restart();
+				}
+			}
+		}
 	}
 }
 
@@ -159,6 +166,17 @@ void Game::UpdateEnemySpawning() {
 
 		enemySpawnTimer -= enemySpawnInterval;
 	}
+}
+
+void Game::Restart() {
+	player = Player(100.0f, 100.0f);
+	projectiles.clear();
+	enemies.clear();
+	enemySpawnTimer = 0.0f;
+	enemySpawnInterval = 2.0f;
+	score = 0;
+	lastFrame = SDL_GetPerformanceCounter();
+	gameOver = false;
 }
 
 void Game::Render() {
