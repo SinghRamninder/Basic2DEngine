@@ -82,6 +82,14 @@ void Game::Update() {
 
 				if (ij->isDead()) {
 					ij = enemies.erase(ij);
+					score += 1;
+					cout << "Score: " << score << endl;
+
+					if (score % 5 == 0)
+					{
+						enemySpawnInterval = std::max(0.5f, enemySpawnInterval - enemySpawnIntervalDecreaseRate);
+						cout << "Enemy spawn interval decreased to: " << enemySpawnInterval << " seconds" << endl;
+					}
 				}
 
 				break;
@@ -175,7 +183,7 @@ void Game::Render() {
 }
 
 void Game::RenderUI() {
-	float healthPercentage = player.GetHealth() / player.GetMaxHealth();
+	float healthPercentage = std::clamp(player.GetHealth() / player.GetMaxHealth(), 0.0f, 1.0f);
 	healthBar.w = healthBarBackground.w * healthPercentage;
 
 	SDL_SetRenderDrawColor(renderer, 100, 100, 100, 255);

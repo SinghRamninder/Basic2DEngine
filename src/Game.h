@@ -53,7 +53,10 @@ private:
 
 	float enemySpawnTimer = 0.0f;
 	float enemySpawnInterval = 2.0f;
+	float enemySpawnIntervalDecreaseRate = 0.2f;
 
 	SDL_FRect healthBarBackground{ 1700.0f, 20.0f, 200.0f, 20.0f };
 	SDL_FRect healthBar{ 1700.0f, 20.0f, 200.0f, 20.0f };
+
+	int score = 0;
 };
